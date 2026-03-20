@@ -1,0 +1,9 @@
+# Local secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Keep template env files in version control
+!.env.example
+!**/.env.example
