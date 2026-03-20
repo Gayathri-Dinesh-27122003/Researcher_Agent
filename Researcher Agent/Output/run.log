@@ -1,0 +1,4 @@
+2026-03-20 00:45:32 | reddit_agent | Found 12 results for query: wedding planners Mumbai
+2026-03-20 00:45:32 | reddit_agent | task_id=t-001 | status=success | result_count=1
+2026-03-20 00:54:03 | google_search_tool | SERPAPI_KEY is missing. Add it to your .env file.
+2026-03-20 00:54:24 | google_search_tool | SERPAPI_KEY is missing. Add it to your .env file.
