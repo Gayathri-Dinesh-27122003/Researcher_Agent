@@ -17,7 +17,7 @@ SERPAPI_KEY: str = os.getenv("SERPAPI_KEY", "")
 
 REDDIT_CLIENT_ID: str = os.getenv("REDDIT_CLIENT_ID", "")
 REDDIT_CLIENT_SECRET: str = os.getenv("REDDIT_CLIENT_SECRET", "")
-REDDIT_USER_AGENT: str = os.getenv("REDDIT_USER_AGENT", "wedding_research_bot/1.0")
+REDDIT_USER_AGENT: str = os.getenv("REDDIT_USER_AGENT", "business_research_bot/1.0")
 
 YOUTUBE_API_KEY: str = os.getenv("YOUTUBE_API_KEY", "")
 
@@ -25,17 +25,9 @@ YOUTUBE_API_KEY: str = os.getenv("YOUTUBE_API_KEY", "")
 # Section 2 — Research Settings
 # ---------------------------------------------------------------------------
 
-TARGET_CITIES: list = ["Mumbai", "Delhi", "Bangalore", "Hyderabad", "Chennai"]
-
-TARGET_SUBREDDITS: list = [
-	"IndianWedding",
-	"india",
-	"weddingplanning",
-	"AskIndia",
-]
-
 MIN_RESULTS_REQUIRED: int = 30
 MAX_RESULTS_PER_SOURCE: int = 15
+MAX_REFLECTION_ROUNDS: int = 2
 
 # ---------------------------------------------------------------------------
 # Section 3 — Output Settings

@@ -1,5 +1,5 @@
 # Tool layer — no LLM logic here, only raw API calls and parsing
-# Returns list[WeddingPlanner] so google_agent.py can use results directly
+# Returns list[Competitor] so google_agent.py can use results directly
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from typing import Any
 import requests
 
 from Config.config import MAX_RESULTS_PER_SOURCE, SERPAPI_KEY
-from Utils.data_models import WeddingPlanner
+from Utils.data_models import Competitor
 from Utils.logger import get_logger
 
 
@@ -100,8 +100,8 @@ def _parse_results(
 	maps_response: dict[str, Any],
 	city: str,
 	max_results: int,
-) -> list[WeddingPlanner]:
-	planners: list[WeddingPlanner] = []
+) -> list[Competitor]:
+	planners: list[Competitor] = []
 	seen: set[str] = set()
 
 	for item in organic_response.get("organic_results", []):
@@ -119,7 +119,7 @@ def _parse_results(
 
 		snippet = item.get("snippet")
 		planners.append(
-			WeddingPlanner(
+			Competitor(
 				name=name,
 				city=city,
 				website=item.get("link"),
@@ -151,7 +151,7 @@ def _parse_results(
 		reviews = item.get("reviews")
 
 		planners.append(
-			WeddingPlanner(
+			Competitor(
 				name=name,
 				city=address or city,
 				phone=item.get("phone"),
@@ -166,8 +166,8 @@ def _parse_results(
 	return planners[:max_results]
 
 
-def search_wedding_planners(query: str, city: str, max_results: int) -> list[WeddingPlanner]:
-	"""Search wedding planners via Google + Google Maps SerpAPI engines."""
+def search_competitors(query: str, city: str, max_results: int) -> list[Competitor]:
+	"""Search local competitors via Google + Google Maps SerpAPI engines."""
 	if not SERPAPI_KEY:
 		logger.error("SERPAPI_KEY is missing. Add it to your .env file.")
 		return []
@@ -189,7 +189,7 @@ def search_wedding_planners(query: str, city: str, max_results: int) -> list[Wed
 	)
 
 	if not planners:
-		logger.warning("No wedding planner results found for query='%s' city='%s'.", query, city)
+		logger.warning("No competitor results found for query='%s' city='%s'.", query, city)
 		return []
 
 	logger.info("Found %s results for query='%s' city='%s'.", len(planners), query, city)
